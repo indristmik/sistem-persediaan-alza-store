@@ -1,3 +1,6 @@
+<?php
+$barangMasuk = $barangMasuk ?? [];
+?>
 <?= $this->extend('TemplateOwner'); ?>
 <?= $this->section('content'); ?>
 
@@ -30,7 +33,10 @@
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
                             <p class="text-muted mb-1">Total Transaksi</p>
-                            <h4 class="fw-semibold mb-0">156</h4>
+                            <!-- <h4 class="fw-semibold mb-0">156</h4> -->
+                            <h4 class="fw-semibold mb-0">
+                                <?= number_format($statistik['total_transaksi'] ?? 0, 0, ',', '.'); ?>
+                            </h4>
                             <small class="text-muted">Transaksi barang masuk</small>
                         </div>
 
@@ -50,7 +56,10 @@
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
                             <p class="text-muted mb-1">Total Barang Masuk</p>
-                            <h4 class="fw-semibold mb-0">1.320</h4>
+                            <!-- <h4 class="fw-semibold mb-0">1.320</h4> -->
+                            <h4 class="fw-semibold mb-0">
+                                <?= number_format($statistik['total_barang'] ?? 0, 0, ',', '.'); ?>
+                            </h4>
                             <small class="text-muted">Pcs barang</small>
                         </div>
 
@@ -70,7 +79,10 @@
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
                             <p class="text-muted mb-1">Transaksi Hari Ini</p>
-                            <h4 class="fw-semibold mb-0">6</h4>
+                            <!-- <h4 class="fw-semibold mb-0">6</h4> -->
+                            <h4 class="fw-semibold mb-0">
+                                <?= number_format($statistik['transaksi_hari'] ?? 0, 0, ',', '.'); ?>
+                            </h4>
                             <small class="text-muted">Transaksi masuk</small>
                         </div>
 
@@ -90,8 +102,12 @@
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
                             <p class="text-muted mb-1">Transaksi Bulan Ini</p>
-                            <h4 class="fw-semibold mb-0">38</h4>
-                            <small class="text-muted">November 2026</small>
+                            <h4 class="fw-semibold mb-0">
+                                <?= number_format($statistik['transaksi_bulan'] ?? 0, 0, ',', '.'); ?>
+                            </h4>
+                            <small class="text-muted">
+                                <?= esc($bulanTahun ?? date('F Y')); ?>
+                            </small>
                         </div>
 
                         <div class="bg-light-danger rounded-3 p-3">
@@ -135,13 +151,25 @@
                         </div>
 
                         <div class="col-md-3">
-                            <label class="form-label">Sumber Barang</label>
-                            <select class="form-select" id="filterSumberBM">
-                                <option value="">Semua Sumber</option>
-                                <option value="Pembelian">Pembelian</option>
-                                <option value="Supplier">Supplier</option>
-                                <option value="Retur">Retur</option>
-                                <option value="Lainnya">Lainnya</option>
+                            <label class="form-label">Supplier</label>
+                            <select class="form-select" id="filterSupplierBM">
+                                <option value="">Semua Supplier</option>
+
+                                <?php
+                                $daftarSupplier = array_unique(
+                                    array_filter(
+                                        array_column($barangMasuk, 'nama_penjahit')
+                                    )
+                                );
+
+                                sort($daftarSupplier);
+                                ?>
+
+                                <?php foreach ($daftarSupplier as $supplier): ?>
+                                    <option value="<?= esc($supplier, 'attr'); ?>">
+                                        <?= esc($supplier); ?>
+                                    </option>
+                                <?php endforeach; ?>
                             </select>
                         </div>
 
@@ -215,8 +243,9 @@
 
                                     <?php foreach ($barangMasuk as $item): ?>
 
-                                        <tr data-kategori="<?= esc($item['nama_kategori'] ?? ''); ?>"
-                                            data-sumber="">
+                                        <tr
+                                            data-kategori="<?= esc($item['nama_kategori'] ?? '', 'attr'); ?>"
+                                            data-supplier="<?= esc($item['nama_penjahit'] ?? '', 'attr'); ?>">
 
                                             <td class="ps-0"><?= $no++; ?></td>
 
@@ -268,7 +297,7 @@
                                                     data-barang="<?= esc($item['nama_produk'], 'attr'); ?>"
                                                     data-kategori="<?= esc($item['nama_kategori'] ?? '-', 'attr'); ?>"
                                                     data-jumlah="<?= esc($item['jumlah'], 'attr'); ?>"
-                                                    data-sumber="-"
+                                                    data-sumber="<?= esc($item['total_biaya'], 'attr'); ?>"
                                                     data-supplier="<?= esc($item['nama_penjahit'] ?? '-', 'attr'); ?>"
                                                     data-admin="<?= esc($item['nama_pengguna'] ?? '-', 'attr'); ?>"
                                                     data-catatan="<?= esc($item['keterangan'] ?? '-', 'attr'); ?>">
@@ -419,28 +448,35 @@
     // ================= FILTER & SEARCH =================
     const searchBarangMasuk = document.getElementById('searchBarangMasuk');
     const filterKategoriBM = document.getElementById('filterKategoriBM');
-    const filterSumberBM = document.getElementById('filterSumberBM');
+    // const filterSumberBM = document.getElementById('filterSumberBM');
+    const filterSupplierBM = document.getElementById('filterSupplierBM');
     const tabelBarangMasuk = document.getElementById('tableBarangMasuk');
     const dataKosongBM = document.getElementById('dataKosongBM');
 
     function filterBarangMasuk() {
-        const keyword = searchBarangMasuk.value.toLowerCase();
-        const kategori = filterKategoriBM.value;
-        const sumber = filterSumberBM.value;
+        const keyword = searchBarangMasuk.value.toLowerCase().trim();
+        const kategori = filterKategoriBM.value.toLowerCase();
+        const supplier = filterSupplierBM.value.toLowerCase();
 
         const rows = tabelBarangMasuk.querySelectorAll('tbody tr');
         let jumlahTampil = 0;
 
         rows.forEach(row => {
             const cocokKeyword = row.innerText.toLowerCase().includes(keyword);
-            const cocokKategori = !kategori || row.dataset.kategori === kategori;
-            const cocokSumber = !sumber || row.dataset.sumber === sumber;
 
-            const tampil = cocokKeyword && cocokKategori && cocokSumber;
+            const cocokKategori = !kategori ||
+                row.dataset.kategori.toLowerCase() === kategori;
+
+            const cocokSupplier = !supplier ||
+                (row.dataset.supplier || '').toLowerCase() === supplier;
+
+            const tampil = cocokKeyword && cocokKategori && cocokSupplier;
 
             row.style.display = tampil ? '' : 'none';
 
-            if (tampil) jumlahTampil++;
+            if (tampil) {
+                jumlahTampil++;
+            }
         });
 
         dataKosongBM.classList.toggle('d-none', jumlahTampil > 0);
@@ -448,12 +484,14 @@
 
     searchBarangMasuk.addEventListener('input', filterBarangMasuk);
     filterKategoriBM.addEventListener('change', filterBarangMasuk);
-    filterSumberBM.addEventListener('change', filterBarangMasuk);
+    // filterSumberBM.addEventListener('change', filterBarangMasuk);
+    filterSupplierBM.addEventListener('change', filterBarangMasuk);
 
     function resetFilterBarangMasuk() {
         searchBarangMasuk.value = '';
         filterKategoriBM.value = '';
-        filterSumberBM.value = '';
+        // filterSumberBM.value = '';
+        filterSupplierBM.value = '';
         filterBarangMasuk();
     }
 
@@ -478,7 +516,10 @@
         document.getElementById('detailBarangBM').innerText = dataCetakBM.barang;
         document.getElementById('detailKategoriBM').innerText = dataCetakBM.kategori;
         document.getElementById('detailJumlahBM').innerText = dataCetakBM.jumlah;
-        document.getElementById('detailSumberBM').innerText = dataCetakBM.sumber;
+        document.getElementById('detailSumberBM').innerText = 'Rp ' + parseFloat(dataCetakBM.sumber).toLocaleString('id-ID', {
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 0
+        });
         document.getElementById('detailSupplierBM').innerText = dataCetakBM.supplier;
         document.getElementById('detailAdminBM').innerText = dataCetakBM.admin;
         document.getElementById('detailCatatanBM').innerText = dataCetakBM.catatan;
@@ -517,7 +558,10 @@
                     <tr><td>Nama Barang</td><td>${d.barang}</td></tr>
                     <tr><td>Kategori</td><td>${d.kategori}</td></tr>
                     <tr><td>Jumlah Masuk</td><td>${d.jumlah}</td></tr>
-                    <tr><td>Biaya</td><td>${d.biaya}</td></tr>
+                    <tr>
+                        <td>Biaya</td>
+                        <td>Rp ${Number(d.sumber).toLocaleString('id-ID')}</td>
+                    </tr>
                     <tr><td>Supplier</td><td>${d.supplier}</td></tr>
                     <tr><td>Admin</td><td>${d.admin}</td></tr>
                     <tr><td>Catatan</td><td>${d.catatan}</td></tr>

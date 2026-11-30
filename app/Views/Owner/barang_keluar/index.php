@@ -1,3 +1,13 @@
+<?php
+
+/**
+ * @var array $statistik
+ * @var string $bulanTahun
+ * @var array $kategori
+ * @var array $barangKeluar
+ */
+?>
+
 <?= $this->extend('TemplateOwner'); ?>
 <?= $this->section('content'); ?>
 
@@ -21,6 +31,7 @@
     </div>
 
     <!-- ================= STATISTIK ================= -->
+
     <div class="row">
 
         <!-- TOTAL TRANSAKSI -->
@@ -30,7 +41,9 @@
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
                             <p class="text-muted mb-1">Total Transaksi</p>
-                            <h4 class="fw-semibold mb-0">128</h4>
+                            <h4 class="fw-semibold mb-0">
+                                <?= number_format($statistik['total_transaksi'] ?? 0, 0, ',', '.'); ?>
+                            </h4>
                             <small class="text-muted">Transaksi barang keluar</small>
                         </div>
 
@@ -50,7 +63,9 @@
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
                             <p class="text-muted mb-1">Total Barang Keluar</p>
-                            <h4 class="fw-semibold mb-0">486</h4>
+                            <h4 class="fw-semibold mb-0">
+                                <?= number_format($statistik['total_barang'] ?? 0, 0, ',', '.'); ?>
+                            </h4>
                             <small class="text-muted">Pcs barang</small>
                         </div>
 
@@ -70,7 +85,9 @@
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
                             <p class="text-muted mb-1">Transaksi Hari Ini</p>
-                            <h4 class="fw-semibold mb-0">8</h4>
+                            <h4 class="fw-semibold mb-0">
+                                <?= number_format($statistik['transaksi_hari_ini'] ?? 0, 0, ',', '.'); ?>
+                            </h4>
                             <small class="text-muted">Transaksi keluar</small>
                         </div>
 
@@ -83,15 +100,19 @@
             </div>
         </div>
 
-        <!-- TRANSAKSI BULAN -->
+        <!-- TRANSAKSI BULAN INI -->
         <div class="col-sm-6 col-lg-3">
             <div class="card">
                 <div class="card-body">
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
                             <p class="text-muted mb-1">Transaksi Bulan Ini</p>
-                            <h4 class="fw-semibold mb-0">42</h4>
-                            <small class="text-muted">November 2026</small>
+                            <h4 class="fw-semibold mb-0">
+                                <?= number_format($statistik['transaksi_bulan'] ?? 0, 0, ',', '.'); ?>
+                            </h4>
+                            <small class="text-muted">
+                                <?= esc($bulanTahun); ?>
+                            </small>
                         </div>
 
                         <div class="bg-light-success rounded-3 p-3">
@@ -104,6 +125,7 @@
         </div>
 
     </div>
+
 
     <!-- ================= FILTER TRANSAKSI ================= -->
     <div class="row">
@@ -123,25 +145,38 @@
                                 placeholder="Kode transaksi, barang, penerima...">
                         </div>
 
+
                         <div class="col-md-3">
                             <label class="form-label">Kategori</label>
                             <select class="form-select" id="filterKategori">
                                 <option value="">Semua Kategori</option>
-                                <option value="Elektronik">Elektronik</option>
-                                <option value="ATK">ATK</option>
-                                <option value="Peralatan">Peralatan</option>
-                                <option value="Kebersihan">Kebersihan</option>
+
+                                <?php foreach ($kategori as $kat): ?>
+                                    <option value="<?= esc($kat['nama_kategori']); ?>">
+                                        <?= esc($kat['nama_kategori']); ?>
+                                    </option>
+                                <?php endforeach; ?>
                             </select>
                         </div>
 
                         <div class="col-md-3">
-                            <label class="form-label">Keperluan</label>
+                            <label class="form-label">Status Transaksi</label>
                             <select class="form-select" id="filterKeperluan">
-                                <option value="">Semua Keperluan</option>
-                                <option value="Operasional">Operasional</option>
-                                <option value="Pemeliharaan">Pemeliharaan</option>
-                                <option value="Penggantian">Penggantian</option>
-                                <option value="Kebutuhan Kantor">Kebutuhan Kantor</option>
+                                <option value="">Semua Status</option>
+
+                                <?php
+                                $daftarStatus = array_unique(
+                                    array_filter(
+                                        array_column($barangKeluar, 'status_transaksi')
+                                    )
+                                );
+                                ?>
+
+                                <?php foreach ($daftarStatus as $status): ?>
+                                    <option value="<?= esc($status); ?>">
+                                        <?= esc($status); ?>
+                                    </option>
+                                <?php endforeach; ?>
                             </select>
                         </div>
 
@@ -198,275 +233,137 @@
                                     <th>Tanggal</th>
                                     <th>Nama Barang</th>
                                     <th>Kategori</th>
-                                    <th>Jumlah</th>
-                                    <th>Penerima</th>
-                                    <th>Keperluan</th>
+                                    <th>Informasi Pengiriman</th>
+                                    <th>Status Transaksi</th>
                                     <th>Admin</th>
                                     <th>Aksi</th>
                                 </tr>
                             </thead>
 
+
                             <tbody>
 
-                                <tr data-kategori="Elektronik" data-keperluan="Pemeliharaan">
-                                    <td class="ps-0">1</td>
-                                    <td class="fw-semibold">KLR-001</td>
-                                    <td>25 Nov 2026</td>
-                                    <td>
-                                        <h6 class="mb-0 fw-semibold">Mouse Wireless</h6>
-                                        <small class="text-muted">PRD-001</small>
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-light-primary text-primary">
-                                            Elektronik
-                                        </span>
-                                    </td>
-                                    <td class="fw-semibold text-danger">5 Pcs</td>
-                                    <td>Bagian IT</td>
-                                    <td>Pemeliharaan</td>
-                                    <td>Admin 01</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-light-primary"
-                                            onclick="lihatDetailBK(this)"
-                                            data-kode="KLR-001"
-                                            data-tanggal="25 November 2026"
-                                            data-barang="Mouse Wireless"
-                                            data-kategori="Elektronik"
-                                            data-jumlah="5 Pcs"
-                                            data-penerima="Bagian IT"
-                                            data-keperluan="Pemeliharaan"
-                                            data-admin="Admin 01"
-                                            data-catatan="Penggantian mouse komputer yang rusak.">
-                                            <iconify-icon icon="solar:eye-bold-duotone"></iconify-icon>
-                                        </button>
-                                    </td>
-                                </tr>
+                                <?php if (!empty($barangKeluar)): ?>
 
-                                <tr data-kategori="ATK" data-keperluan="Kebutuhan Kantor">
-                                    <td class="ps-0">2</td>
-                                    <td class="fw-semibold">KLR-002</td>
-                                    <td>24 Nov 2026</td>
-                                    <td>
-                                        <h6 class="mb-0 fw-semibold">Kertas A4</h6>
-                                        <small class="text-muted">PRD-008</small>
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-light-success text-success">ATK</span>
-                                    </td>
-                                    <td class="fw-semibold text-danger">10 Rim</td>
-                                    <td>Administrasi</td>
-                                    <td>Kebutuhan Kantor</td>
-                                    <td>Admin 01</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-light-primary"
-                                            onclick="lihatDetailBK(this)"
-                                            data-kode="KLR-002"
-                                            data-tanggal="24 November 2026"
-                                            data-barang="Kertas A4"
-                                            data-kategori="ATK"
-                                            data-jumlah="10 Rim"
-                                            data-penerima="Administrasi"
-                                            data-keperluan="Kebutuhan Kantor"
-                                            data-admin="Admin 01"
-                                            data-catatan="Pengeluaran kertas untuk kebutuhan administrasi.">
-                                            <iconify-icon icon="solar:eye-bold-duotone"></iconify-icon>
-                                        </button>
-                                    </td>
-                                </tr>
+                                    <?php $no = 1; ?>
 
-                                <tr data-kategori="Kebersihan" data-keperluan="Operasional">
-                                    <td class="ps-0">3</td>
-                                    <td class="fw-semibold">KLR-003</td>
-                                    <td>24 Nov 2026</td>
-                                    <td>
-                                        <h6 class="mb-0 fw-semibold">Cairan Pembersih</h6>
-                                        <small class="text-muted">PRD-014</small>
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-light-warning text-warning">Kebersihan</span>
-                                    </td>
-                                    <td class="fw-semibold text-danger">8 Botol</td>
-                                    <td>Petugas Kebersihan</td>
-                                    <td>Operasional</td>
-                                    <td>Admin 02</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-light-primary"
-                                            onclick="lihatDetailBK(this)"
-                                            data-kode="KLR-003"
-                                            data-tanggal="24 November 2026"
-                                            data-barang="Cairan Pembersih"
-                                            data-kategori="Kebersihan"
-                                            data-jumlah="8 Botol"
-                                            data-penerima="Petugas Kebersihan"
-                                            data-keperluan="Operasional"
-                                            data-admin="Admin 02"
-                                            data-catatan="Bahan kebersihan untuk penggunaan operasional.">
-                                            <iconify-icon icon="solar:eye-bold-duotone"></iconify-icon>
-                                        </button>
-                                    </td>
-                                </tr>
+                                    <?php foreach ($barangKeluar as $bk): ?>
 
-                                <tr data-kategori="Peralatan" data-keperluan="Penggantian">
-                                    <td class="ps-0">4</td>
-                                    <td class="fw-semibold">KLR-004</td>
-                                    <td>23 Nov 2026</td>
-                                    <td>
-                                        <h6 class="mb-0 fw-semibold">Kabel LAN 5 Meter</h6>
-                                        <small class="text-muted">PRD-004</small>
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-light-warning text-warning">Peralatan</span>
-                                    </td>
-                                    <td class="fw-semibold text-danger">3 Pcs</td>
-                                    <td>Bagian IT</td>
-                                    <td>Penggantian</td>
-                                    <td>Admin 01</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-light-primary"
-                                            onclick="lihatDetailBK(this)"
-                                            data-kode="KLR-004"
-                                            data-tanggal="23 November 2026"
-                                            data-barang="Kabel LAN 5 Meter"
-                                            data-kategori="Peralatan"
-                                            data-jumlah="3 Pcs"
-                                            data-penerima="Bagian IT"
-                                            data-keperluan="Penggantian"
-                                            data-admin="Admin 01"
-                                            data-catatan="Penggantian kabel jaringan yang rusak.">
-                                            <iconify-icon icon="solar:eye-bold-duotone"></iconify-icon>
-                                        </button>
-                                    </td>
-                                </tr>
+                                        <tr
+                                            data-kategori="<?= esc($bk['nama_kategori'] ?? '-'); ?>"
+                                            data-keperluan="<?= esc($bk['status_transaksi'] ?? '-'); ?>">
 
-                                <tr data-kategori="Elektronik" data-keperluan="Pemeliharaan">
-                                    <td class="ps-0">5</td>
-                                    <td class="fw-semibold">KLR-005</td>
-                                    <td>22 Nov 2026</td>
-                                    <td>
-                                        <h6 class="mb-0 fw-semibold">Keyboard USB</h6>
-                                        <small class="text-muted">PRD-002</small>
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-light-primary text-primary">Elektronik</span>
-                                    </td>
-                                    <td class="fw-semibold text-danger">2 Unit</td>
-                                    <td>Bagian IT</td>
-                                    <td>Pemeliharaan</td>
-                                    <td>Admin 02</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-light-primary"
-                                            onclick="lihatDetailBK(this)"
-                                            data-kode="KLR-005"
-                                            data-tanggal="22 November 2026"
-                                            data-barang="Keyboard USB"
-                                            data-kategori="Elektronik"
-                                            data-jumlah="2 Unit"
-                                            data-penerima="Bagian IT"
-                                            data-keperluan="Pemeliharaan"
-                                            data-admin="Admin 02"
-                                            data-catatan="Keyboard untuk mengganti perangkat yang rusak.">
-                                            <iconify-icon icon="solar:eye-bold-duotone"></iconify-icon>
-                                        </button>
-                                    </td>
-                                </tr>
+                                            <td class="ps-0">
+                                                <?= $no++; ?>
+                                            </td>
 
-                                <tr data-kategori="ATK" data-keperluan="Kebutuhan Kantor">
-                                    <td class="ps-0">6</td>
-                                    <td class="fw-semibold">KLR-006</td>
-                                    <td>21 Nov 2026</td>
-                                    <td>
-                                        <h6 class="mb-0 fw-semibold">Pulpen</h6>
-                                        <small class="text-muted">PRD-009</small>
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-light-success text-success">ATK</span>
-                                    </td>
-                                    <td class="fw-semibold text-danger">20 Pcs</td>
-                                    <td>Administrasi</td>
-                                    <td>Kebutuhan Kantor</td>
-                                    <td>Admin 01</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-light-primary"
-                                            onclick="lihatDetailBK(this)"
-                                            data-kode="KLR-006"
-                                            data-tanggal="21 November 2026"
-                                            data-barang="Pulpen"
-                                            data-kategori="ATK"
-                                            data-jumlah="20 Pcs"
-                                            data-penerima="Administrasi"
-                                            data-keperluan="Kebutuhan Kantor"
-                                            data-admin="Admin 01"
-                                            data-catatan="Distribusi alat tulis kantor.">
-                                            <iconify-icon icon="solar:eye-bold-duotone"></iconify-icon>
-                                        </button>
-                                    </td>
-                                </tr>
+                                            <td class="fw-semibold">
+                                                <?= esc($bk['nomor_pesanan']); ?>
+                                            </td>
 
-                                <tr data-kategori="Peralatan" data-keperluan="Operasional">
-                                    <td class="ps-0">7</td>
-                                    <td class="fw-semibold">KLR-007</td>
-                                    <td>20 Nov 2026</td>
-                                    <td>
-                                        <h6 class="mb-0 fw-semibold">Stop Kontak</h6>
-                                        <small class="text-muted">PRD-006</small>
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-light-warning text-warning">Peralatan</span>
-                                    </td>
-                                    <td class="fw-semibold text-danger">4 Unit</td>
-                                    <td>Bagian Umum</td>
-                                    <td>Operasional</td>
-                                    <td>Admin 02</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-light-primary"
-                                            onclick="lihatDetailBK(this)"
-                                            data-kode="KLR-007"
-                                            data-tanggal="20 November 2026"
-                                            data-barang="Stop Kontak"
-                                            data-kategori="Peralatan"
-                                            data-jumlah="4 Unit"
-                                            data-penerima="Bagian Umum"
-                                            data-keperluan="Operasional"
-                                            data-admin="Admin 02"
-                                            data-catatan="Digunakan untuk kebutuhan operasional ruangan.">
-                                            <iconify-icon icon="solar:eye-bold-duotone"></iconify-icon>
-                                        </button>
-                                    </td>
-                                </tr>
+                                            <td>
+                                                <?= !empty($bk['tanggal_keluar'])
+                                                    ? date('d M Y', strtotime($bk['tanggal_keluar']))
+                                                    : '-'; ?>
+                                            </td>
 
-                                <tr data-kategori="Elektronik" data-keperluan="Penggantian">
-                                    <td class="ps-0">8</td>
-                                    <td class="fw-semibold">KLR-008</td>
-                                    <td>19 Nov 2026</td>
-                                    <td>
-                                        <h6 class="mb-0 fw-semibold">Flashdisk 32GB</h6>
-                                        <small class="text-muted">PRD-003</small>
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-light-primary text-primary">Elektronik</span>
-                                    </td>
-                                    <td class="fw-semibold text-danger">1 Unit</td>
-                                    <td>Bagian IT</td>
-                                    <td>Penggantian</td>
-                                    <td>Admin 01</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-light-primary"
-                                            onclick="lihatDetailBK(this)"
-                                            data-kode="KLR-008"
-                                            data-tanggal="19 November 2026"
-                                            data-barang="Flashdisk 32GB"
-                                            data-kategori="Elektronik"
-                                            data-jumlah="1 Unit"
-                                            data-penerima="Bagian IT"
-                                            data-keperluan="Penggantian"
-                                            data-admin="Admin 01"
-                                            data-catatan="Flashdisk untuk kebutuhan penyimpanan data.">
-                                            <iconify-icon icon="solar:eye-bold-duotone"></iconify-icon>
-                                        </button>
-                                    </td>
-                                </tr>
+                                            <td>
+                                                <h6 class="mb-0 fw-semibold">
+                                                    <?= esc($bk['nama_produk'] ?? '-'); ?>
+                                                </h6>
+
+                                                <small class="text-muted">
+                                                    <?= esc($bk['kode_sku'] ?? '-'); ?>
+                                                    <?php if (!empty($bk['warna'])): ?>
+                                                        | <?= esc($bk['warna']); ?>
+                                                    <?php endif; ?>
+                                                    <?php if (!empty($bk['ukuran'])): ?>
+                                                        | <?= esc($bk['ukuran']); ?>
+                                                    <?php endif; ?>
+                                                </small>
+                                            </td>
+
+                                            <td>
+                                                <span class="badge bg-light-primary text-primary">
+                                                    <?= esc($bk['nama_kategori'] ?? '-'); ?>
+                                                </span>
+                                            </td>
+
+                                            <td>
+                                                <div class="d-flex flex-wrap gap-1">
+
+                                                    
+
+                                                    <!-- SALURAN PENJUALAN -->
+                                                    <span class="badge bg-light-primary text-primary">
+                                                        <iconify-icon icon="solar:shop-bold-duotone" class="me-1"></iconify-icon>
+                                                        <?= esc($bk['nama_saluran'] ?? '-'); ?>
+                                                    </span>
+
+                                                    <!-- NO RESI -->
+                                                    <span class="badge bg-light-success text-success">
+                                                        <iconify-icon icon="solar:delivery-bold-duotone" class="me-1"></iconify-icon>
+                                                        <?= esc($bk['no_resi'] ?? '-'); ?>
+                                                    </span>
+                                                    
+                                                    <!-- JUMLAH -->
+                                                    <span class="badge bg-light-danger text-danger">
+                                                        <iconify-icon icon="solar:box-bold-duotone" class="me-1"></iconify-icon>
+                                                        <?= number_format((int) $bk['jumlah'], 0, ',', '.'); ?> Pcs
+                                                    </span></td>
+                                                </div>
+                                            </td>
+
+                                            <td>
+                                                <?= esc($bk['status_transaksi'] ?? '-'); ?>
+                                            </td>
+
+                                            <td>
+                                                <?= esc($bk['nama_admin'] ?? '-'); ?>
+                                            </td>
+
+                                            <td>
+                                                <button
+                                                    type="button"
+                                                    class="btn btn-sm btn-light-primary"
+                                                    onclick="lihatDetailBK(this)"
+
+                                                    data-kode="<?= esc($bk['nomor_pesanan'] ?? '-', 'attr'); ?>"
+                                                    data-tanggal="<?= esc(
+                                                                        !empty($bk['tanggal_keluar'])
+                                                                            ? date('d F Y', strtotime($bk['tanggal_keluar']))
+                                                                            : '-',
+                                                                        'attr'
+                                                                    ); ?>"
+                                                    data-barang="<?= esc($bk['nama_produk'] ?? '-', 'attr'); ?>"
+                                                    data-kategori="<?= esc($bk['nama_kategori'] ?? '-', 'attr'); ?>"
+                                                    data-jumlah="<?= esc($bk['jumlah'] ?? 0, 'attr'); ?>"
+                                                    data-saluran="<?= esc($bk['nama_saluran'] ?? '-', 'attr'); ?>"
+                                                    data-resi="<?= esc($bk['no_resi'] ?? '-', 'attr'); ?>"
+                                                    data-keperluan="<?= esc($bk['status_transaksi'] ?? '-', 'attr'); ?>"
+                                                    data-admin="<?= esc($bk['nama_admin'] ?? '-', 'attr'); ?>"
+                                                    data-catatan="<?= esc($bk['keterangan'] ?? '-', 'attr'); ?>">
+
+                                                    <iconify-icon icon="solar:eye-bold-duotone"></iconify-icon>
+                                                </button>
+                                            </td>
+
+                                        </tr>
+
+                                    <?php endforeach; ?>
+
+                                <?php else: ?>
+
+                                    <tr>
+                                        <td colspan="10" class="text-center py-4 text-muted">
+                                            Belum ada transaksi barang keluar.
+                                        </td>
+                                    </tr>
+
+                                <?php endif; ?>
 
                             </tbody>
+
                         </table>
 
                         <div id="dataKosongBK" class="text-center py-5 d-none">
@@ -556,8 +453,13 @@
                 </div>
 
                 <div class="d-flex justify-content-between py-2 border-bottom">
-                    <span class="text-muted">Penerima</span>
-                    <span class="fw-semibold" id="detailPenerimaBK"></span>
+                    <span class="text-muted">Saluran Penjualan</span>
+                    <span class="fw-semibold" id="detailSaluranBK"></span>
+                </div>
+
+                <div class="d-flex justify-content-between py-2 border-bottom">
+                    <span class="text-muted">No. Resi</span>
+                    <span class="fw-semibold" id="detailResiBK"></span>
                 </div>
 
                 <div class="d-flex justify-content-between py-2 border-bottom">
@@ -581,6 +483,7 @@
                 <button type="button" class="btn btn-light" data-bs-dismiss="modal">
                     Tutup
                 </button>
+
                 <button type="button" class="btn btn-primary" onclick="cetakDetailBK()">
                     <iconify-icon icon="solar:printer-bold-duotone" class="me-1"></iconify-icon>
                     Cetak
@@ -644,7 +547,8 @@
             barang: button.dataset.barang,
             kategori: button.dataset.kategori,
             jumlah: button.dataset.jumlah,
-            penerima: button.dataset.penerima,
+            saluran: button.dataset.saluran,
+            resi: button.dataset.resi,
             keperluan: button.dataset.keperluan,
             admin: button.dataset.admin,
             catatan: button.dataset.catatan
@@ -655,7 +559,8 @@
         document.getElementById('detailBarangBK').innerText = dataCetakBK.barang;
         document.getElementById('detailKategoriBK').innerText = dataCetakBK.kategori;
         document.getElementById('detailJumlahBK').innerText = dataCetakBK.jumlah;
-        document.getElementById('detailPenerimaBK').innerText = dataCetakBK.penerima;
+        document.getElementById('detailSaluranBK').innerText = dataCetakBK.saluran;
+        document.getElementById('detailResiBK').innerText = dataCetakBK.resi;
         document.getElementById('detailKeperluanBK').innerText = dataCetakBK.keperluan;
         document.getElementById('detailAdminBK').innerText = dataCetakBK.admin;
         document.getElementById('detailCatatanBK').innerText = dataCetakBK.catatan;
@@ -694,7 +599,8 @@
                     <tr><td>Nama Barang</td><td>${d.barang}</td></tr>
                     <tr><td>Kategori</td><td>${d.kategori}</td></tr>
                     <tr><td>Jumlah</td><td>${d.jumlah}</td></tr>
-                    <tr><td>Penerima</td><td>${d.penerima}</td></tr>
+                    <tr><td>Saluran Penjualan</td><td>${d.saluran}</td></tr>
+                    <tr><td>No. Resi</td><td>${d.resi}</td></tr>
                     <tr><td>Keperluan</td><td>${d.keperluan}</td></tr>
                     <tr><td>Admin</td><td>${d.admin}</td></tr>
                     <tr><td>Catatan</td><td>${d.catatan}</td></tr>
@@ -702,8 +608,7 @@
 
                 <div class="signature">
                     <div class="sign">
-                        Penerima<br><br><br><br>
-                        (${d.penerima})
+                        
                     </div>
                     <div class="sign">
                         Petugas<br><br><br><br>
@@ -767,9 +672,8 @@
                             <th>Tanggal</th>
                             <th>Nama Barang</th>
                             <th>Kategori</th>
-                            <th>Jumlah</th>
-                            <th>Penerima</th>
-                            <th>Keperluan</th>
+                            <th>Informasi Pengiriman</th>
+                            <th>Status Transaksi</th>
                             <th>Admin</th>
                         </tr>
                     </thead>

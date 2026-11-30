@@ -1,5 +1,17 @@
+<?php
+
+/**
+ * @var array $barangRetur
+ * @var array $statistik
+ */
+
+$barangRetur = $barangRetur ?? [];
+$statistik = $statistik ?? [];
+?>
+
 <?= $this->extend('TemplateOwner'); ?>
 <?= $this->section('content'); ?>
+
 
 <div class="container-fluid">
 
@@ -29,7 +41,9 @@
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
                             <p class="text-muted mb-1">Total Retur</p>
-                            <h4 class="fw-semibold mb-0">48</h4>
+                            <h4 class="fw-semibold mb-0">
+                                <?= number_format($statistik['total_retur'] ?? 0, 0, ',', '.'); ?>
+                            </h4>
                             <small class="text-muted">Seluruh transaksi retur</small>
                         </div>
                         <div class="bg-light-primary rounded-3 p-3">
@@ -44,28 +58,63 @@
         <div class="col-sm-6 col-lg-3">
             <div class="card">
                 <div class="card-body">
-                    <div class="d-flex align-items-center justify-content-between">
-                        <div>
-                            <p class="text-muted mb-1">Retur Pelanggan</p>
-                            <h4 class="fw-semibold mb-0">32</h4>
-                            <small class="text-muted">Barang dikembalikan pelanggan</small>
-                        </div>
-                        <div class="bg-light-success rounded-3 p-3">
-                            <iconify-icon icon="solar:undo-left-round-bold-duotone"
-                                class="fs-8 text-success"></iconify-icon>
-                        </div>
+
+                    <p class="text-muted mb-3">Retur Per Saluran</p>
+
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+
+                        <?php if (!empty($statistikSaluran)): ?>
+
+                            <?php foreach ($statistikSaluran as $saluran): ?>
+
+                                <div class="d-flex align-items-center gap-1">
+
+                                    <iconify-icon
+                                        icon="solar:shop-bold-duotone"
+                                        class="text-primary"
+                                        style="font-size: 15px;">
+                                    </iconify-icon>
+
+                                    <div>
+                                        <h6 class="fw-semibold mb-0" style="font-size: 13px;">
+                                            <?= number_format(
+                                                (int) $saluran['total_retur'],
+                                                0,
+                                                ',',
+                                                '.'
+                                            ); ?>
+                                        </h6>
+
+                                        <small class="text-muted" style="font-size: 10px;">
+                                            <?= esc($saluran['nama_saluran']); ?>
+                                        </small>
+                                    </div>
+
+                                </div>
+
+                            <?php endforeach; ?>
+
+                        <?php else: ?>
+
+                            <small class="text-muted">Belum ada data retur.</small>
+
+                        <?php endif; ?>
+
                     </div>
+
                 </div>
             </div>
         </div>
 
-        <div class="col-sm-6 col-lg-3">
+        <div style="display: none;" class="col-sm-6 col-lg-3">
             <div class="card">
                 <div class="card-body">
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
                             <p class="text-muted mb-1">Retur Supplier</p>
-                            <h4 class="fw-semibold mb-0">16</h4>
+                            <h4 class="fw-semibold mb-0">
+                                <?= number_format($statistik['retur_supplier'] ?? 0, 0, ',', '.'); ?>
+                            </h4>
                             <small class="text-muted">Barang dikembalikan ke supplier</small>
                         </div>
                         <div class="bg-light-warning rounded-3 p-3">
@@ -82,9 +131,46 @@
                 <div class="card-body">
                     <div class="d-flex align-items-center justify-content-between">
                         <div>
-                            <p class="text-muted mb-1">Menunggu Proses</p>
-                            <h4 class="fw-semibold mb-0">5</h4>
-                            <small class="text-muted">Retur belum diselesaikan</small>
+                            <p class="text-muted mb-1">Retur Hari Ini</p>
+
+                            <h4 class="fw-semibold mb-0">
+                                <?= number_format($retur_hari_ini ?? 0, 0, ',', '.'); ?>
+                            </h4>
+
+                            <small class="text-muted">
+                                Transaksi retur hari ini
+                            </small>
+                        </div>
+
+                        <div class="bg-light-warning rounded-3 p-3">
+                            <iconify-icon
+                                icon="solar:calendar-mark-bold-duotone"
+                                class="fs-8 text-warning">
+                            </iconify-icon>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <p class="text-muted mb-1">Status Selesai</p>
+                            <h4 class="fw-semibold mb-0">
+                                <?php
+                                $totalBarangRetur = array_sum(
+                                    array_map(
+                                        fn($item) => (int) ($item['jumlah_retur'] ?? 0),
+                                        $barangRetur
+                                    )
+                                );
+                                ?>
+                                <?= number_format($totalBarangRetur, 0, ',', '.'); ?>
+                            </h4>
+                            <small class="text-muted">Barang retur yang telah selesai</small>
                         </div>
                         <div class="bg-light-danger rounded-3 p-3">
                             <iconify-icon icon="solar:clock-circle-bold-duotone"
@@ -116,21 +202,56 @@
                         </div>
 
                         <div class="col-md-3">
-                            <label class="form-label">Jenis Retur</label>
+                            <label class="form-label">Kategori Retur</label>
                             <select class="form-select" id="filterJenisRetur">
-                                <option value="">Semua Jenis</option>
-                                <option value="Pelanggan">Retur Pelanggan</option>
-                                <option value="Supplier">Retur Supplier</option>
+                                <option value="">Semua Kategori</option>
+
+                                <?php
+                                $daftarKategori = [];
+
+                                foreach ($barangRetur as $br) {
+                                    if (!empty($br['kategori_retur'])) {
+                                        $daftarKategori[] = $br['kategori_retur'];
+                                    }
+                                }
+
+                                $daftarKategori = array_unique($daftarKategori);
+                                sort($daftarKategori);
+                                ?>
+
+                                <?php foreach ($daftarKategori as $kategori): ?>
+                                    <option value="<?= esc($kategori, 'attr'); ?>">
+                                        <?= esc($kategori); ?>
+                                    </option>
+                                <?php endforeach; ?>
+
                             </select>
                         </div>
 
                         <div class="col-md-3">
-                            <label class="form-label">Status Retur</label>
-                            <select class="form-select" id="filterStatusRetur">
-                                <option value="">Semua Status</option>
-                                <option value="Selesai">Selesai</option>
-                                <option value="Diproses">Diproses</option>
-                                <option value="Menunggu">Menunggu</option>
+                            <label class="form-label">Saluran Penjualan</label>
+                            <select class="form-select" id="filterSaluranRetur">
+                                <option value="">Semua Saluran</option>
+
+                                <?php
+                                $daftarSaluran = [];
+
+                                foreach ($barangRetur as $br) {
+                                    if (!empty($br['nama_saluran'])) {
+                                        $daftarSaluran[] = $br['nama_saluran'];
+                                    }
+                                }
+
+                                $daftarSaluran = array_unique($daftarSaluran);
+                                sort($daftarSaluran);
+                                ?>
+
+                                <?php foreach ($daftarSaluran as $saluran): ?>
+                                    <option value="<?= esc($saluran, 'attr'); ?>">
+                                        <?= esc($saluran); ?>
+                                    </option>
+                                <?php endforeach; ?>
+
                             </select>
                         </div>
 
@@ -184,246 +305,180 @@
                                     <th>No. Retur</th>
                                     <th>Tanggal</th>
                                     <th>Nama Barang</th>
-                                    <th>Jenis Retur</th>
-                                    <th>Jumlah</th>
+                                    <th>Informasi Retur</th>
                                     <th>Alasan</th>
-                                    <th>Status</th>
                                     <th>Admin</th>
                                     <th>Aksi</th>
                                 </tr>
                             </thead>
 
+
                             <tbody>
 
-                                <!-- RETUR 1 -->
-                                <tr data-jenis="Pelanggan" data-status="Selesai">
-                                    <td class="ps-0">1</td>
-                                    <td class="fw-semibold">RTR-001</td>
-                                    <td>25 Nov 2026</td>
-                                    <td>
-                                        <h6 class="mb-0 fw-semibold">Mouse Wireless</h6>
-                                        <small class="text-muted">PRD-001</small>
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-light-success text-success">Pelanggan</span>
-                                    </td>
-                                    <td class="fw-semibold">2 Pcs</td>
-                                    <td>Barang tidak sesuai</td>
-                                    <td>
-                                        <span class="badge bg-light-success text-success">Selesai</span>
-                                    </td>
-                                    <td>Admin 01</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-light-primary"
-                                            onclick="lihatDetailRetur(this)"
-                                            data-kode="RTR-001"
-                                            data-tanggal="25 November 2026"
-                                            data-barang="Mouse Wireless"
-                                            data-produk="PRD-001"
-                                            data-jenis="Pelanggan"
-                                            data-jumlah="2 Pcs"
-                                            data-alasan="Barang tidak sesuai dengan pesanan pelanggan."
-                                            data-pihak="Budi Santoso"
-                                            data-kondisi="Baik"
-                                            data-status="Selesai"
-                                            data-admin="Admin 01"
-                                            data-catatan="Barang telah diperiksa dan masih layak untuk dimasukkan kembali ke stok.">
-                                            <iconify-icon icon="solar:eye-bold-duotone"></iconify-icon>
-                                        </button>
-                                    </td>
-                                </tr>
+                                <?php if (!empty($barangRetur)): ?>
 
-                                <!-- RETUR 2 -->
-                                <tr data-jenis="Supplier" data-status="Diproses">
-                                    <td class="ps-0">2</td>
-                                    <td class="fw-semibold">RTR-002</td>
-                                    <td>24 Nov 2026</td>
-                                    <td>
-                                        <h6 class="mb-0 fw-semibold">Keyboard USB</h6>
-                                        <small class="text-muted">PRD-002</small>
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-light-warning text-warning">Supplier</span>
-                                    </td>
-                                    <td class="fw-semibold">3 Unit</td>
-                                    <td>Barang rusak</td>
-                                    <td>
-                                        <span class="badge bg-light-warning text-warning">Diproses</span>
-                                    </td>
-                                    <td>Admin 01</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-light-primary"
-                                            onclick="lihatDetailRetur(this)"
-                                            data-kode="RTR-002"
-                                            data-tanggal="24 November 2026"
-                                            data-barang="Keyboard USB"
-                                            data-produk="PRD-002"
-                                            data-jenis="Supplier"
-                                            data-jumlah="3 Unit"
-                                            data-alasan="Beberapa tombol keyboard tidak berfungsi."
-                                            data-pihak="CV Teknologi Jaya"
-                                            data-kondisi="Rusak"
-                                            data-status="Diproses"
-                                            data-admin="Admin 01"
-                                            data-catatan="Barang sedang menunggu konfirmasi pengembalian dari supplier.">
-                                            <iconify-icon icon="solar:eye-bold-duotone"></iconify-icon>
-                                        </button>
-                                    </td>
-                                </tr>
+                                    <?php $no = 1; ?>
 
-                                <!-- RETUR 3 -->
-                                <tr data-jenis="Pelanggan" data-status="Selesai">
-                                    <td class="ps-0">3</td>
-                                    <td class="fw-semibold">RTR-003</td>
-                                    <td>23 Nov 2026</td>
-                                    <td>
-                                        <h6 class="mb-0 fw-semibold">Flashdisk 32GB</h6>
-                                        <small class="text-muted">PRD-003</small>
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-light-success text-success">Pelanggan</span>
-                                    </td>
-                                    <td class="fw-semibold">1 Unit</td>
-                                    <td>Tidak dapat digunakan</td>
-                                    <td>
-                                        <span class="badge bg-light-success text-success">Selesai</span>
-                                    </td>
-                                    <td>Admin 02</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-light-primary"
-                                            onclick="lihatDetailRetur(this)"
-                                            data-kode="RTR-003"
-                                            data-tanggal="23 November 2026"
-                                            data-barang="Flashdisk 32GB"
-                                            data-produk="PRD-003"
-                                            data-jenis="Pelanggan"
-                                            data-jumlah="1 Unit"
-                                            data-alasan="Flashdisk tidak dapat terbaca oleh perangkat."
-                                            data-pihak="Siti Aminah"
-                                            data-kondisi="Rusak"
-                                            data-status="Selesai"
-                                            data-admin="Admin 02"
-                                            data-catatan="Retur telah selesai diproses dan barang dipisahkan dari stok layak jual.">
-                                            <iconify-icon icon="solar:eye-bold-duotone"></iconify-icon>
-                                        </button>
-                                    </td>
-                                </tr>
+                                    <?php foreach ($barangRetur as $br): ?>
 
-                                <!-- RETUR 4 -->
-                                <tr data-jenis="Supplier" data-status="Menunggu">
-                                    <td class="ps-0">4</td>
-                                    <td class="fw-semibold">RTR-004</td>
-                                    <td>22 Nov 2026</td>
-                                    <td>
-                                        <h6 class="mb-0 fw-semibold">Kabel LAN 5 Meter</h6>
-                                        <small class="text-muted">PRD-004</small>
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-light-warning text-warning">Supplier</span>
-                                    </td>
-                                    <td class="fw-semibold">5 Pcs</td>
-                                    <td>Kualitas tidak sesuai</td>
-                                    <td>
-                                        <span class="badge bg-light-danger text-danger">Menunggu</span>
-                                    </td>
-                                    <td>Admin 02</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-light-primary"
-                                            onclick="lihatDetailRetur(this)"
-                                            data-kode="RTR-004"
-                                            data-tanggal="22 November 2026"
-                                            data-barang="Kabel LAN 5 Meter"
-                                            data-produk="PRD-004"
-                                            data-jenis="Supplier"
-                                            data-jumlah="5 Pcs"
-                                            data-alasan="Kualitas barang tidak sesuai dengan spesifikasi pesanan."
-                                            data-pihak="CV Teknologi Jaya"
-                                            data-kondisi="Tidak Sesuai"
-                                            data-status="Menunggu"
-                                            data-admin="Admin 02"
-                                            data-catatan="Menunggu persetujuan supplier untuk pengembalian barang.">
-                                            <iconify-icon icon="solar:eye-bold-duotone"></iconify-icon>
-                                        </button>
-                                    </td>
-                                </tr>
+                                        <tr
+                                            data-kategori="<?= esc($br['kategori_retur'] ?? '', 'attr'); ?>"
+                                            data-saluran="<?= esc($br['nama_saluran'] ?? '', 'attr'); ?>">
 
-                                <!-- RETUR 5 -->
-                                <tr data-jenis="Pelanggan" data-status="Diproses">
-                                    <td class="ps-0">5</td>
-                                    <td class="fw-semibold">RTR-005</td>
-                                    <td>21 Nov 2026</td>
-                                    <td>
-                                        <h6 class="mb-0 fw-semibold">Stop Kontak</h6>
-                                        <small class="text-muted">PRD-006</small>
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-light-success text-success">Pelanggan</span>
-                                    </td>
-                                    <td class="fw-semibold">2 Unit</td>
-                                    <td>Produk cacat</td>
-                                    <td>
-                                        <span class="badge bg-light-warning text-warning">Diproses</span>
-                                    </td>
-                                    <td>Admin 01</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-light-primary"
-                                            onclick="lihatDetailRetur(this)"
-                                            data-kode="RTR-005"
-                                            data-tanggal="21 November 2026"
-                                            data-barang="Stop Kontak"
-                                            data-produk="PRD-006"
-                                            data-jenis="Pelanggan"
-                                            data-jumlah="2 Unit"
-                                            data-alasan="Produk mengalami kerusakan pada bagian sakelar."
-                                            data-pihak="Andi Pratama"
-                                            data-kondisi="Rusak"
-                                            data-status="Diproses"
-                                            data-admin="Admin 01"
-                                            data-catatan="Barang sedang diperiksa untuk menentukan tindak lanjut retur.">
-                                            <iconify-icon icon="solar:eye-bold-duotone"></iconify-icon>
-                                        </button>
-                                    </td>
-                                </tr>
+                                            <!-- NOMOR -->
+                                            <td class="ps-0">
+                                                <?= $no++; ?>
+                                            </td>
 
-                                <!-- RETUR 6 -->
-                                <tr data-jenis="Pelanggan" data-status="Selesai">
-                                    <td class="ps-0">6</td>
-                                    <td class="fw-semibold">RTR-006</td>
-                                    <td>20 Nov 2026</td>
-                                    <td>
-                                        <h6 class="mb-0 fw-semibold">Kertas A4</h6>
-                                        <small class="text-muted">PRD-008</small>
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-light-success text-success">Pelanggan</span>
-                                    </td>
-                                    <td class="fw-semibold">2 Rim</td>
-                                    <td>Salah ukuran</td>
-                                    <td>
-                                        <span class="badge bg-light-success text-success">Selesai</span>
-                                    </td>
-                                    <td>Admin 02</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-light-primary"
-                                            onclick="lihatDetailRetur(this)"
-                                            data-kode="RTR-006"
-                                            data-tanggal="20 November 2026"
-                                            data-barang="Kertas A4"
-                                            data-produk="PRD-008"
-                                            data-jenis="Pelanggan"
-                                            data-jumlah="2 Rim"
-                                            data-alasan="Ukuran barang tidak sesuai dengan kebutuhan pelanggan."
-                                            data-pihak="Rina Marlina"
-                                            data-kondisi="Baik"
-                                            data-status="Selesai"
-                                            data-admin="Admin 02"
-                                            data-catatan="Barang telah diperiksa dan dikembalikan ke persediaan.">
-                                            <iconify-icon icon="solar:eye-bold-duotone"></iconify-icon>
-                                        </button>
-                                    </td>
-                                </tr>
+                                            <!-- NOMOR RETUR -->
+                                            <td class="fw-semibold">
+                                                <?= esc($br['nomor_retur'] ?? '-'); ?>
+                                            </td>
+
+                                            <!-- TANGGAL -->
+                                            <td>
+                                                <?= !empty($br['tanggal_retur'])
+                                                    ? date('d M Y', strtotime($br['tanggal_retur']))
+                                                    : '-'; ?>
+                                            </td>
+
+                                            <!-- NAMA BARANG -->
+                                            <td>
+                                                <h6 class="mb-0 fw-semibold">
+                                                    <?= esc($br['nama_produk'] ?? '-'); ?>
+                                                </h6>
+
+                                                <small class="text-muted">
+                                                    <?= esc($br['kode_sku'] ?? '-'); ?>
+
+                                                    <?php if (!empty($br['warna'])): ?>
+                                                        | <?= esc($br['warna']); ?>
+                                                    <?php endif; ?>
+
+                                                    <?php if (!empty($br['ukuran'])): ?>
+                                                        | <?= esc($br['ukuran']); ?>
+                                                    <?php endif; ?>
+                                                </small>
+                                            </td>
+
+                                            <!-- INFORMASI RETUR -->
+                                            <td>
+                                                <div class="d-flex flex-wrap gap-1">
+
+                                                    <!-- JENIS SALURAN -->
+                                                    <?php if (!empty($br['nama_saluran'])): ?>
+                                                        <span class="badge bg-light-primary text-primary">
+                                                            <iconify-icon icon="solar:shop-bold-duotone"
+                                                                class="me-1"></iconify-icon>
+                                                            <?= esc($br['nama_saluran']); ?>
+                                                        </span>
+                                                    <?php endif; ?>
+
+                                                    <!-- NO RESI -->
+                                                    <?php if (!empty($br['no_resi'])): ?>
+                                                        <span class="badge bg-light-success text-success">
+                                                            <iconify-icon icon="solar:delivery-bold-duotone"
+                                                                class="me-1"></iconify-icon>
+                                                            <?= esc($br['no_resi']); ?>
+                                                        </span>
+                                                    <?php endif; ?>
+
+                                                    <!-- KATEGORI RETUR -->
+                                                    <?php if (!empty($br['kategori_retur'])): ?>
+                                                        <span class="badge bg-light-warning text-warning">
+                                                            <iconify-icon icon="solar:info-circle-bold-duotone"
+                                                                class="me-1"></iconify-icon>
+                                                            <?= esc($br['kategori_retur']); ?>
+                                                        </span>
+                                                    <?php endif; ?>
+
+                                                    <!-- JUMLAH -->
+                                                    <?php if (!empty($br['jumlah_retur'])): ?>
+                                                        <span class="badge bg-light-danger text-danger">
+                                                            <iconify-icon icon="solar:box-bold-duotone"
+                                                                class="me-1"></iconify-icon>
+                                                            <?= number_format(
+                                                                (int) $br['jumlah_retur'],
+                                                                0,
+                                                                ',',
+                                                                '.'
+                                                            ); ?> Pcs
+                                                        </span>
+                                                    <?php endif; ?>
+
+                                                </div>
+                                            </td>
+
+                                            <!-- Alasan -->
+                                            <td>
+                                                <?= esc($br['alasan'] ?? '-'); ?>
+                                            </td>
+
+                                            <!-- ADMIN -->
+                                            <td>
+                                                <?= esc($br['nama_pengguna'] ?? '-'); ?>
+                                            </td>
+
+                                            <!-- AKSI -->
+                                            <td>
+                                                <button
+                                                    type="button"
+                                                    class="btn btn-sm btn-light-primary"
+                                                    onclick="lihatDetailRetur(this)"
+
+                                                    data-kode="<?= esc($br['nomor_retur'] ?? '-', 'attr'); ?>"
+
+                                                    data-tanggal="<?= esc(
+                                                                        !empty($br['tanggal_retur'])
+                                                                            ? date('d F Y', strtotime($br['tanggal_retur']))
+                                                                            : '-',
+                                                                        'attr'
+                                                                    ); ?>"
+
+                                                    data-barang="<?= esc($br['nama_produk'] ?? '-', 'attr'); ?>"
+
+                                                    data-produk="<?= esc($br['kode_sku'] ?? '-', 'attr'); ?>"
+
+                                                    data-jenis="<?= esc($br['nama_saluran'] ?? '-', 'attr'); ?>"
+
+                                                    data-jumlah="<?= esc($br['jumlah_retur'] ?? 0, 'attr'); ?>"
+
+                                                    data-alasan="<?= esc($br['alasan'] ?? '-', 'attr'); ?>"
+
+                                                    data-pihak="<?= esc($br['nama_saluran'] ?? '-', 'attr'); ?>"
+
+                                                    data-kondisi="<?= esc($br['tindak_lanjut'] ?? '-', 'attr'); ?>"
+
+                                                    data-status="<?= esc($br['tindak_lanjut'] ?? '-', 'attr'); ?>"
+
+                                                    data-admin="<?= esc($br['id_pengguna'] ?? '-', 'attr'); ?>"
+
+                                                    data-catatan="<?= esc(
+                                                                        'Nomor pesanan: ' . ($br['nomor_pesanan'] ?? '-') .
+                                                                            ' | Nomor resi: ' . ($br['no_resi'] ?? '-'),
+                                                                        'attr'
+                                                                    ); ?>">
+
+                                                    <iconify-icon icon="solar:eye-bold-duotone"></iconify-icon>
+                                                </button>
+                                            </td>
+
+                                        </tr>
+
+                                    <?php endforeach; ?>
+
+                                <?php else: ?>
+
+                                    <tr>
+                                        <td colspan="7" class="text-center py-4 text-muted">
+                                            Belum ada transaksi barang retur.
+                                        </td>
+                                    </tr>
+
+                                <?php endif; ?>
 
                             </tbody>
+
                         </table>
 
                         <!-- DATA KOSONG -->
@@ -570,28 +625,39 @@
     // ================= FILTER & SEARCH =================
     const searchRetur = document.getElementById('searchRetur');
     const filterJenisRetur = document.getElementById('filterJenisRetur');
-    const filterStatusRetur = document.getElementById('filterStatusRetur');
+    const filterSaluranRetur = document.getElementById('filterSaluranRetur');
+
     const tabelBarangRetur = document.getElementById('tableBarangRetur');
     const dataKosongRetur = document.getElementById('dataKosongRetur');
 
     function filterBarangRetur() {
+
         const keyword = searchRetur.value.toLowerCase();
         const jenis = filterJenisRetur.value;
-        const status = filterStatusRetur.value;
+        const saluran = filterSaluranRetur.value;
 
         const rows = tabelBarangRetur.querySelectorAll('tbody tr');
+
         let jumlahTampil = 0;
 
         rows.forEach(row => {
-            const cocokKeyword = row.innerText.toLowerCase().includes(keyword);
-            const cocokJenis = !jenis || row.dataset.jenis === jenis;
-            const cocokStatus = !status || row.dataset.status === status;
 
-            const tampil = cocokKeyword && cocokJenis && cocokStatus;
+            const cocokKeyword = row.innerText.toLowerCase().includes(keyword);
+
+            const cocokJenis = !jenis ||
+                row.innerText.includes(jenis);
+
+            const cocokSaluran = !saluran ||
+                row.dataset.saluran === saluran;
+
+            const tampil = cocokKeyword && cocokJenis && cocokSaluran;
 
             row.style.display = tampil ? '' : 'none';
 
-            if (tampil) jumlahTampil++;
+            if (tampil) {
+                jumlahTampil++;
+            }
+
         });
 
         dataKosongRetur.classList.toggle('d-none', jumlahTampil > 0);
@@ -599,14 +665,61 @@
 
     searchRetur.addEventListener('input', filterBarangRetur);
     filterJenisRetur.addEventListener('change', filterBarangRetur);
-    filterStatusRetur.addEventListener('change', filterBarangRetur);
+    filterSaluranRetur.addEventListener('change', filterBarangRetur);
 
     function resetFilterRetur() {
+
         searchRetur.value = '';
         filterJenisRetur.value = '';
-        filterStatusRetur.value = '';
+        filterSaluranRetur.value = '';
 
         filterBarangRetur();
+    }
+
+    function filterBarangRetur() {
+
+        const keyword = searchRetur.value.toLowerCase().trim();
+        const kategori = filterJenisRetur.value.toLowerCase();
+        const saluran = filterSaluranRetur.value.toLowerCase();
+
+        const rows = tabelBarangRetur.querySelectorAll('tbody tr');
+
+        let jumlahTampil = 0;
+
+        rows.forEach(row => {
+
+            // Abaikan baris data kosong
+            if (row.querySelectorAll('td').length === 1) {
+                row.style.display = 'none';
+                return;
+            }
+
+            const cocokKeyword = row.innerText
+                .toLowerCase()
+                .includes(keyword);
+
+            const cocokKategori = !kategori ||
+                (row.dataset.kategori || '').toLowerCase() === kategori;
+
+            const cocokSaluran = !saluran ||
+                (row.dataset.saluran || '').toLowerCase() === saluran;
+
+            const tampil = cocokKeyword &&
+                cocokKategori &&
+                cocokSaluran;
+
+            row.style.display = tampil ? '' : 'none';
+
+            if (tampil) {
+                jumlahTampil++;
+            }
+
+        });
+
+        dataKosongRetur.classList.toggle(
+            'd-none',
+            jumlahTampil > 0
+        );
     }
 
     // ================= DETAIL RETUR =================
@@ -693,8 +806,7 @@
                         ( __________________ )
                     </div>
                     <div class="sign">
-                        Petugas<br><br><br><br>
-                        ( ${d.admin} )
+                        
                     </div>
                 </div>
 

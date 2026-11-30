@@ -79,6 +79,7 @@ class BarangMasukModel extends Model
             ->get()
             ->getResultArray();
     }
+    
 
     // Auto-generate Kode Transaksi (Contoh: BM-20261119-001)
     public function generateKodeTransaksi()
