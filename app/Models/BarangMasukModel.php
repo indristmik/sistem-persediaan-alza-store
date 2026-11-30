@@ -24,27 +24,56 @@ class BarangMasukModel extends Model
     protected $updatedField  = '';
 
     // Mengambil daftar barang masuk lengkap dengan penjahit, produk, ukuran, jumlah & biaya
+
     public function getBarangMasukLengkap()
     {
         return $this->db->table('transaksi_masuk tm')
             ->select('
-                dtm.id_detail_masuk,
-                tm.id_transaksi_masuk,
-                tm.nomor_referensi,
-                tm.tanggal_masuk,
-                tm.keterangan,
-                p.nama_penjahit,
-                pr.nama_produk,
-                vp.ukuran,
-                vp.warna,
-                dtm.jumlah,
-                dtm.biaya_produksi,
-                (dtm.jumlah * dtm.biaya_produksi) as total_biaya
-            ')
-            ->join('penjahit p', 'p.id_penjahit = tm.id_penjahit', 'left')
-            ->join('detail_transaksi_masuk dtm', 'dtm.id_transaksi_masuk = tm.id_transaksi_masuk')
-            ->join('varian_produk vp', 'vp.id_varian = dtm.id_varian')
-            ->join('tb_produk pr', 'pr.id_produk = vp.id_produk')
+            dtm.id_detail_masuk,
+            tm.id_transaksi_masuk,
+            tm.nomor_referensi,
+            tm.tanggal_masuk,
+            tm.keterangan,
+            tm.status_transaksi,
+            tm.id_pengguna,
+            p.nama_penjahit,
+            pg.nama_lengkap AS nama_pengguna,
+            pr.nama_produk,
+            k.nama_kategori,
+            vp.kode_sku,
+            vp.ukuran,
+            vp.warna,
+            dtm.jumlah,
+            dtm.biaya_produksi,
+            (dtm.jumlah * dtm.biaya_produksi) as total_biaya
+        ')
+            ->join(
+                'penjahit p',
+                'p.id_penjahit = tm.id_penjahit',
+                'left'
+            )
+            ->join(
+                'detail_transaksi_masuk dtm',
+                'dtm.id_transaksi_masuk = tm.id_transaksi_masuk'
+            )
+            ->join(
+                'varian_produk vp',
+                'vp.id_varian = dtm.id_varian'
+            )
+            ->join(
+                'tb_produk pr',
+                'pr.id_produk = vp.id_produk'
+            )
+            ->join(
+                'kategori_produk k',
+                'k.id_kategori = pr.id_kategori',
+                'left'
+            )
+            ->join(
+                'pengguna pg',
+                'pg.id_pengguna = tm.id_pengguna',
+                'left'
+            )
             ->orderBy('tm.tanggal_masuk', 'DESC')
             ->orderBy('tm.id_transaksi_masuk', 'DESC')
             ->get()

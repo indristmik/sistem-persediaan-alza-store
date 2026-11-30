@@ -199,324 +199,93 @@
                                     <th>Nama Barang</th>
                                     <th>Kategori</th>
                                     <th>Jumlah</th>
-                                    <th>Sumber</th>
+                                    <th>Biaya</th>
                                     <th>Supplier</th>
                                     <th>Admin</th>
                                     <th>Aksi</th>
                                 </tr>
                             </thead>
 
+
                             <tbody>
 
-                                <!-- TRANSAKSI 1 -->
-                                <tr data-kategori="Elektronik" data-sumber="Pembelian">
-                                    <td class="ps-0">1</td>
-                                    <td class="fw-semibold">MSK-001</td>
-                                    <td>25 Nov 2026</td>
-                                    <td>
-                                        <h6 class="mb-0 fw-semibold">Mouse Wireless</h6>
-                                        <small class="text-muted">PRD-001</small>
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-light-primary text-primary">
-                                            Elektronik
-                                        </span>
-                                    </td>
-                                    <td class="fw-semibold text-success">20 Pcs</td>
-                                    <td>
-                                        <span class="badge bg-light-success text-success">
-                                            Pembelian
-                                        </span>
-                                    </td>
-                                    <td>CV Teknologi Jaya</td>
-                                    <td>Admin 01</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-light-primary"
-                                            onclick="lihatDetailBM(this)"
-                                            data-kode="MSK-001"
-                                            data-tanggal="25 November 2026"
-                                            data-barang="Mouse Wireless"
-                                            data-kategori="Elektronik"
-                                            data-jumlah="20 Pcs"
-                                            data-sumber="Pembelian"
-                                            data-supplier="CV Teknologi Jaya"
-                                            data-admin="Admin 01"
-                                            data-catatan="Pembelian stok mouse wireless untuk persediaan toko.">
-                                            <iconify-icon icon="solar:eye-bold-duotone"></iconify-icon>
-                                        </button>
-                                    </td>
-                                </tr>
+                                <?php if (!empty($barangMasuk)): ?>
 
-                                <!-- TRANSAKSI 2 -->
-                                <tr data-kategori="ATK" data-sumber="Supplier">
-                                    <td class="ps-0">2</td>
-                                    <td class="fw-semibold">MSK-002</td>
-                                    <td>24 Nov 2026</td>
-                                    <td>
-                                        <h6 class="mb-0 fw-semibold">Kertas A4</h6>
-                                        <small class="text-muted">PRD-008</small>
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-light-success text-success">ATK</span>
-                                    </td>
-                                    <td class="fw-semibold text-success">30 Rim</td>
-                                    <td>
-                                        <span class="badge bg-light-primary text-primary">
-                                            Supplier
-                                        </span>
-                                    </td>
-                                    <td>PT Sumber ATK</td>
-                                    <td>Admin 01</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-light-primary"
-                                            onclick="lihatDetailBM(this)"
-                                            data-kode="MSK-002"
-                                            data-tanggal="24 November 2026"
-                                            data-barang="Kertas A4"
-                                            data-kategori="ATK"
-                                            data-jumlah="30 Rim"
-                                            data-sumber="Supplier"
-                                            data-supplier="PT Sumber ATK"
-                                            data-admin="Admin 01"
-                                            data-catatan="Penambahan stok kertas A4 dari supplier.">
-                                            <iconify-icon icon="solar:eye-bold-duotone"></iconify-icon>
-                                        </button>
-                                    </td>
-                                </tr>
+                                    <?php $no = 1; ?>
 
-                                <!-- TRANSAKSI 3 -->
-                                <tr data-kategori="Kebersihan" data-sumber="Pembelian">
-                                    <td class="ps-0">3</td>
-                                    <td class="fw-semibold">MSK-003</td>
-                                    <td>23 Nov 2026</td>
-                                    <td>
-                                        <h6 class="mb-0 fw-semibold">Cairan Pembersih</h6>
-                                        <small class="text-muted">PRD-014</small>
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-light-warning text-warning">
-                                            Kebersihan
-                                        </span>
-                                    </td>
-                                    <td class="fw-semibold text-success">15 Botol</td>
-                                    <td>
-                                        <span class="badge bg-light-success text-success">
-                                            Pembelian
-                                        </span>
-                                    </td>
-                                    <td>Toko Bersih Sejahtera</td>
-                                    <td>Admin 02</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-light-primary"
-                                            onclick="lihatDetailBM(this)"
-                                            data-kode="MSK-003"
-                                            data-tanggal="23 November 2026"
-                                            data-barang="Cairan Pembersih"
-                                            data-kategori="Kebersihan"
-                                            data-jumlah="15 Botol"
-                                            data-sumber="Pembelian"
-                                            data-supplier="Toko Bersih Sejahtera"
-                                            data-admin="Admin 02"
-                                            data-catatan="Pembelian cairan pembersih untuk stok.">
-                                            <iconify-icon icon="solar:eye-bold-duotone"></iconify-icon>
-                                        </button>
-                                    </td>
-                                </tr>
+                                    <?php foreach ($barangMasuk as $item): ?>
 
-                                <!-- TRANSAKSI 4 -->
-                                <tr data-kategori="Peralatan" data-sumber="Supplier">
-                                    <td class="ps-0">4</td>
-                                    <td class="fw-semibold">MSK-004</td>
-                                    <td>22 Nov 2026</td>
-                                    <td>
-                                        <h6 class="mb-0 fw-semibold">Kabel LAN 5 Meter</h6>
-                                        <small class="text-muted">PRD-004</small>
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-light-warning text-warning">
-                                            Peralatan
-                                        </span>
-                                    </td>
-                                    <td class="fw-semibold text-success">10 Pcs</td>
-                                    <td>
-                                        <span class="badge bg-light-primary text-primary">
-                                            Supplier
-                                        </span>
-                                    </td>
-                                    <td>CV Teknologi Jaya</td>
-                                    <td>Admin 01</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-light-primary"
-                                            onclick="lihatDetailBM(this)"
-                                            data-kode="MSK-004"
-                                            data-tanggal="22 November 2026"
-                                            data-barang="Kabel LAN 5 Meter"
-                                            data-kategori="Peralatan"
-                                            data-jumlah="10 Pcs"
-                                            data-sumber="Supplier"
-                                            data-supplier="CV Teknologi Jaya"
-                                            data-admin="Admin 01"
-                                            data-catatan="Pengadaan kabel LAN untuk kebutuhan toko.">
-                                            <iconify-icon icon="solar:eye-bold-duotone"></iconify-icon>
-                                        </button>
-                                    </td>
-                                </tr>
+                                        <tr data-kategori="<?= esc($item['nama_kategori'] ?? ''); ?>"
+                                            data-sumber="">
 
-                                <!-- TRANSAKSI 5 -->
-                                <tr data-kategori="Elektronik" data-sumber="Pembelian">
-                                    <td class="ps-0">5</td>
-                                    <td class="fw-semibold">MSK-005</td>
-                                    <td>21 Nov 2026</td>
-                                    <td>
-                                        <h6 class="mb-0 fw-semibold">Keyboard USB</h6>
-                                        <small class="text-muted">PRD-002</small>
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-light-primary text-primary">
-                                            Elektronik
-                                        </span>
-                                    </td>
-                                    <td class="fw-semibold text-success">12 Unit</td>
-                                    <td>
-                                        <span class="badge bg-light-success text-success">
-                                            Pembelian
-                                        </span>
-                                    </td>
-                                    <td>CV Teknologi Jaya</td>
-                                    <td>Admin 02</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-light-primary"
-                                            onclick="lihatDetailBM(this)"
-                                            data-kode="MSK-005"
-                                            data-tanggal="21 November 2026"
-                                            data-barang="Keyboard USB"
-                                            data-kategori="Elektronik"
-                                            data-jumlah="12 Unit"
-                                            data-sumber="Pembelian"
-                                            data-supplier="CV Teknologi Jaya"
-                                            data-admin="Admin 02"
-                                            data-catatan="Pembelian keyboard USB untuk persediaan.">
-                                            <iconify-icon icon="solar:eye-bold-duotone"></iconify-icon>
-                                        </button>
-                                    </td>
-                                </tr>
+                                            <td class="ps-0"><?= $no++; ?></td>
 
-                                <!-- TRANSAKSI 6 -->
-                                <tr data-kategori="ATK" data-sumber="Retur">
-                                    <td class="ps-0">6</td>
-                                    <td class="fw-semibold">MSK-006</td>
-                                    <td>20 Nov 2026</td>
-                                    <td>
-                                        <h6 class="mb-0 fw-semibold">Pulpen</h6>
-                                        <small class="text-muted">PRD-009</small>
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-light-success text-success">ATK</span>
-                                    </td>
-                                    <td class="fw-semibold text-success">10 Pcs</td>
-                                    <td>
-                                        <span class="badge bg-light-warning text-warning">
-                                            Retur
-                                        </span>
-                                    </td>
-                                    <td>Retur Pelanggan</td>
-                                    <td>Admin 01</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-light-primary"
-                                            onclick="lihatDetailBM(this)"
-                                            data-kode="MSK-006"
-                                            data-tanggal="20 November 2026"
-                                            data-barang="Pulpen"
-                                            data-kategori="ATK"
-                                            data-jumlah="10 Pcs"
-                                            data-sumber="Retur"
-                                            data-supplier="Retur Pelanggan"
-                                            data-admin="Admin 01"
-                                            data-catatan="Barang retur yang masih layak dimasukkan kembali ke stok.">
-                                            <iconify-icon icon="solar:eye-bold-duotone"></iconify-icon>
-                                        </button>
-                                    </td>
-                                </tr>
+                                            <td class="fw-semibold">
+                                                <?= esc($item['nomor_referensi']); ?>
+                                            </td>
 
-                                <!-- TRANSAKSI 7 -->
-                                <tr data-kategori="Peralatan" data-sumber="Pembelian">
-                                    <td class="ps-0">7</td>
-                                    <td class="fw-semibold">MSK-007</td>
-                                    <td>19 Nov 2026</td>
-                                    <td>
-                                        <h6 class="mb-0 fw-semibold">Stop Kontak</h6>
-                                        <small class="text-muted">PRD-006</small>
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-light-warning text-warning">
-                                            Peralatan
-                                        </span>
-                                    </td>
-                                    <td class="fw-semibold text-success">15 Unit</td>
-                                    <td>
-                                        <span class="badge bg-light-success text-success">
-                                            Pembelian
-                                        </span>
-                                    </td>
-                                    <td>Toko Elektrik</td>
-                                    <td>Admin 02</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-light-primary"
-                                            onclick="lihatDetailBM(this)"
-                                            data-kode="MSK-007"
-                                            data-tanggal="19 November 2026"
-                                            data-barang="Stop Kontak"
-                                            data-kategori="Peralatan"
-                                            data-jumlah="15 Unit"
-                                            data-sumber="Pembelian"
-                                            data-supplier="Toko Elektrik"
-                                            data-admin="Admin 02"
-                                            data-catatan="Pembelian stop kontak untuk stok persediaan.">
-                                            <iconify-icon icon="solar:eye-bold-duotone"></iconify-icon>
-                                        </button>
-                                    </td>
-                                </tr>
+                                            <td>
+                                                <?= date('d M Y', strtotime($item['tanggal_masuk'])); ?>
+                                            </td>
 
-                                <!-- TRANSAKSI 8 -->
-                                <tr data-kategori="Elektronik" data-sumber="Supplier">
-                                    <td class="ps-0">8</td>
-                                    <td class="fw-semibold">MSK-008</td>
-                                    <td>18 Nov 2026</td>
-                                    <td>
-                                        <h6 class="mb-0 fw-semibold">Flashdisk 32GB</h6>
-                                        <small class="text-muted">PRD-003</small>
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-light-primary text-primary">
-                                            Elektronik
-                                        </span>
-                                    </td>
-                                    <td class="fw-semibold text-success">8 Unit</td>
-                                    <td>
-                                        <span class="badge bg-light-primary text-primary">
-                                            Supplier
-                                        </span>
-                                    </td>
-                                    <td>CV Teknologi Jaya</td>
-                                    <td>Admin 01</td>
-                                    <td>
-                                        <button class="btn btn-sm btn-light-primary"
-                                            onclick="lihatDetailBM(this)"
-                                            data-kode="MSK-008"
-                                            data-tanggal="18 November 2026"
-                                            data-barang="Flashdisk 32GB"
-                                            data-kategori="Elektronik"
-                                            data-jumlah="8 Unit"
-                                            data-sumber="Supplier"
-                                            data-supplier="CV Teknologi Jaya"
-                                            data-admin="Admin 01"
-                                            data-catatan="Penambahan stok flashdisk 32GB.">
-                                            <iconify-icon icon="solar:eye-bold-duotone"></iconify-icon>
-                                        </button>
-                                    </td>
-                                </tr>
+                                            <td>
+                                                <h6 class="mb-0 fw-semibold">
+                                                    <?= esc($item['nama_produk']); ?>
+                                                </h6>
+                                                <small class="text-muted">
+                                                    <?= esc($item['kode_sku']); ?>
+                                                </small>
+                                            </td>
+
+                                            <td>
+                                                <span class="badge bg-light-primary text-primary">
+                                                    <?= esc($item['nama_kategori'] ?? '-'); ?>
+                                                </span>
+                                            </td>
+
+                                            <td class="fw-semibold text-success">
+                                                <?= number_format((int) $item['jumlah'], 0, ',', '.'); ?>
+                                            </td>
+
+                                            <td class="fw-semibold text-success">
+                                                Rp <?= number_format((float) $item['total_biaya'], 0, ',', '.'); ?>
+                                            </td>
+
+                                            <td>
+                                                <?= esc($item['nama_penjahit'] ?? '-'); ?>
+                                            </td>
+
+                                            <td>
+                                                <?= esc($item['nama_pengguna'] ?? '-'); ?>
+                                            </td>
+
+                                            <td>
+                                                <button class="btn btn-sm btn-light-primary"
+                                                    onclick="lihatDetailBM(this)"
+
+                                                    data-kode="<?= esc($item['nomor_referensi'], 'attr'); ?>"
+                                                    data-tanggal="<?= esc(date('d F Y', strtotime($item['tanggal_masuk'])), 'attr'); ?>"
+                                                    data-barang="<?= esc($item['nama_produk'], 'attr'); ?>"
+                                                    data-kategori="<?= esc($item['nama_kategori'] ?? '-', 'attr'); ?>"
+                                                    data-jumlah="<?= esc($item['jumlah'], 'attr'); ?>"
+                                                    data-sumber="-"
+                                                    data-supplier="<?= esc($item['nama_penjahit'] ?? '-', 'attr'); ?>"
+                                                    data-admin="<?= esc($item['nama_pengguna'] ?? '-', 'attr'); ?>"
+                                                    data-catatan="<?= esc($item['keterangan'] ?? '-', 'attr'); ?>">
+
+                                                    <iconify-icon icon="solar:eye-bold-duotone"></iconify-icon>
+
+                                                </button>
+                                            </td>
+
+                                        </tr>
+
+                                    <?php endforeach; ?>
+
+                                <?php endif; ?>
 
                             </tbody>
+
                         </table>
 
                         <!-- DATA KOSONG -->
@@ -609,7 +378,7 @@
                 </div>
 
                 <div class="d-flex justify-content-between py-2 border-bottom">
-                    <span class="text-muted">Sumber</span>
+                    <span class="text-muted">Biaya</span>
                     <span id="detailSumberBM"></span>
                 </div>
 
@@ -748,7 +517,7 @@
                     <tr><td>Nama Barang</td><td>${d.barang}</td></tr>
                     <tr><td>Kategori</td><td>${d.kategori}</td></tr>
                     <tr><td>Jumlah Masuk</td><td>${d.jumlah}</td></tr>
-                    <tr><td>Sumber</td><td>${d.sumber}</td></tr>
+                    <tr><td>Biaya</td><td>${d.biaya}</td></tr>
                     <tr><td>Supplier</td><td>${d.supplier}</td></tr>
                     <tr><td>Admin</td><td>${d.admin}</td></tr>
                     <tr><td>Catatan</td><td>${d.catatan}</td></tr>
