@@ -35,14 +35,35 @@ $routes->group('Owner', [
         'BarangKeluar',
         'OwnerController\BarangKeluarController::barangkeluar'
     );
+    // ================= MANAJEMEN USER OWNER =================
+
     $routes->get(
         'ManajemenUser',
         'OwnerController\ManajemenUserController::manajemenuser'
     );
+
+    $routes->post(
+        'ManajemenUser/tambah',
+        'OwnerController\ManajemenUserController::tambah'
+    );
+
+    // EDIT USER
+    $routes->post(
+        'ManajemenUser/update/(:num)',
+        'OwnerController\ManajemenUserController::update/$1'
+    );
+
+    // HAPUS USER
+    $routes->post(
+        'ManajemenUser/hapus/(:num)',
+        'OwnerController\ManajemenUserController::hapus/$1'
+    );
+
     $routes->get(
         'LaporanPersediaan',
         'OwnerController\LaporanPersediaanController::laporan_persediaan'
     );
+    
     $routes->get(
         'BarangRetur',
         'OwnerController\BarangReturController::barang_retur'
