@@ -63,10 +63,27 @@ $routes->group('Owner', [
         'LaporanPersediaan',
         'OwnerController\LaporanPersediaanController::laporan_persediaan'
     );
-    
+
     $routes->get(
         'BarangRetur',
         'OwnerController\BarangReturController::barang_retur'
+    );
+
+    // ================= PROFIL OWNER =================
+
+    $routes->get(
+        'ProfilSaya',
+        'OwnerController\ProfilController::index_owner'
+    );
+
+    $routes->post(
+        'ProfilSaya/Update',
+        'OwnerController\ProfilController::update'
+    );
+
+    $routes->post(
+        'ProfilSaya/UbahPassword',
+        'OwnerController\ProfilController::ubahPassword'
     );
 });
 
@@ -165,4 +182,21 @@ $routes->group('Admin', [
     $routes->post('Produk/simpanVarian', 'AdminController\Produk::simpanVarian');
     $routes->post('Produk/updateVarian/(:num)', 'AdminController\Produk::updateVarian/$1');
     $routes->delete('Produk/hapusVarian/(:num)', 'AdminController\Produk::hapusVarian/$1');
+
+    // ================= PROFIL OWNER =================
+
+    $routes->get(
+        'ProfilSaya',
+        'AdminController\ProfilController::index_admin'
+    );
+
+    $routes->post(
+        'ProfilSaya/Update',
+        'AdminController\ProfilController::update'
+    );
+
+    $routes->post(
+        'ProfilSaya/UbahPassword',
+        'AdminController\ProfilController::ubahPassword'
+    );
 });

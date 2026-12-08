@@ -204,7 +204,6 @@ class ManajemenUserController extends BaseController
 
     // ================= DELETE DATA PENGGUNA =================
 
-    // ================= DELETE DATA PENGGUNA =================
 
     public function hapus($id)
     {

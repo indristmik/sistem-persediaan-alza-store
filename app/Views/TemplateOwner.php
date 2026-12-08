@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Owner</title>
-    <link rel="shortcut icon" type="image/png" href="../assets/images/logos/seodashlogo.png" />
+    <link rel="shortcut icon" type="image/png" href="<?= base_url('assets/images/logos/alzalogo.png'); ?>" />
     <link rel="stylesheet" href="../assets/css/styles.min.css" />
 </head>
 
@@ -18,8 +18,8 @@
             <!-- Sidebar scroll-->
             <div>
                 <div class="brand-logo d-flex align-items-center justify-content-between">
-                    <a href="./index.html" class="text-nowrap logo-img">
-                        <img src="../assets/images/logos/logo-light.svg" alt="" />
+                    <a href="<?= site_url('Admin/Dashboard'); ?>" class="text-nowrap logo-img">
+                        <img src="<?= base_url('assets/images/logos/ALZA.png'); ?>" alt="ALZA.STORE" style="width: 180px; height: auto; margin-top: 15px;" />
                     </a>
                     <div class="close-btn d-xl-none d-block sidebartoggler cursor-pointer" id="sidebarCollapse">
                         <i class="ti ti-x fs-8"></i>
@@ -175,18 +175,6 @@
 
                     </ul>
 
-                    <!-- <div class="unlimited-access hide-menu bg-primary-subtle position-relative mb-7 mt-7 rounded-3">
-                        <div class="d-flex">
-                            <div class="unlimited-access-title me-3">
-                                <h6 class="fw-semibold fs-4 mb-6 text-dark w-75">Upgrade to pro</h6>
-                                <a href="#" target="_blank"
-                                    class="btn btn-primary fs-2 fw-semibold lh-sm">Buy Pro</a>
-                            </div>
-                            <div class="unlimited-access-img">
-                                <img src="../assets/images/backgrounds/rocket.png" alt="" class="img-fluid">
-                            </div>
-                        </div>
-                    </div> -->
                 </nav>
                 <!-- End Sidebar navigation -->
             </div>
@@ -204,19 +192,29 @@
                                 <i class="ti ti-menu-2"></i>
                             </a>
                         </li>
-                        <!-- <li class="nav-item">
-                            <a class="nav-link nav-icon-hover" href="javascript:void(0)">
-                                <i class="ti ti-bell-ringing"></i>
-                                <div class="notification bg-primary rounded-circle"></div>
-                            </a>
-                        </li> -->
                     </ul>
                     <div class="navbar-collapse justify-content-end px-0" id="navbarNav">
                         <ul class="navbar-nav flex-row ms-auto align-items-center justify-content-end">
-                            <a href="#" target="_blank"
-                                class="btn btn-primary me-2"><span class="d-none d-md-block">Check Pro Version</span> <span class="d-block d-md-none">Pro</span></a>
-                            <a href="#" target="_blank"
-                                class="btn btn-success"><span class="d-none d-md-block">Download Free </span> <span class="d-block d-md-none">Free</span></a>
+                            <a href="#" target="_blank" class="btn btn-shopee d-inline-flex align-items-center gap-md-2 me-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                                    <path d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1m3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4z" />
+                                </svg>
+                                <span class="d-none d-md-block">Shoope</span>
+                            </a>
+
+                            <a href="#" target="_blank" class="btn btn-lazada d-inline-flex align-items-center gap-md-2 me-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                                    <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2" />
+                                </svg>
+                                <span class="d-none d-md-block">Lazada</span>
+                            </a>
+
+                            <a href="#" target="_blank" class="btn btn-tiktok d-inline-flex align-items-center gap-md-2 me-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                                    <path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z" />
+                                </svg>
+                                <span class="d-none d-md-block">Tik Tok Shop</span>
+                            </a>
                             <li class="nav-item dropdown">
                                 <a class="nav-link nav-icon-hover" href="javascript:void(0)" id="drop2" data-bs-toggle="dropdown"
                                     aria-expanded="false">
@@ -224,19 +222,16 @@
                                 </a>
                                 <div class="dropdown-menu dropdown-menu-end dropdown-menu-animate-up" aria-labelledby="drop2">
                                     <div class="message-body">
-                                        <a href="javascript:void(0)" class="d-flex align-items-center gap-2 dropdown-item">
+                                        <a href="<?= site_url('Owner/ProfilSaya') ?>" class="d-flex align-items-center gap-2 dropdown-item">
                                             <i class="ti ti-user fs-6"></i>
-                                            <p class="mb-0 fs-3">My Profile</p>
+                                            <p class="mb-0 fs-3">Profil Saya</p>
                                         </a>
-                                        <a href="javascript:void(0)" class="d-flex align-items-center gap-2 dropdown-item">
-                                            <i class="ti ti-mail fs-6"></i>
-                                            <p class="mb-0 fs-3">My Account</p>
-                                        </a>
-                                        <a href="javascript:void(0)" class="d-flex align-items-center gap-2 dropdown-item">
-                                            <i class="ti ti-list-check fs-6"></i>
-                                            <p class="mb-0 fs-3">My Task</p>
-                                        </a>
-                                        <a href="./authentication-login.html" class="btn btn-outline-primary mx-3 mt-2 d-block">Logout</a>
+                                        <form action="<?= site_url('Logout') ?>" method="POST" class="mx-3 mt-2">
+                                            <?= csrf_field() ?>
+                                            <button type="submit" class="btn btn-outline-primary w-100">
+                                                Keluar
+                                            </button>
+                                        </form>
                                     </div>
                                 </div>
                             </li>
@@ -258,5 +253,42 @@
         <script src="../assets/js/dashboard.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.8/dist/iconify-icon.min.js"></script>
 </body>
+<style>
+    .btn-shopee {
+        background-color: #EE4D2D;
+        border-color: #EE4D2D;
+        color: #ffffff;
+    }
+
+    .btn-shopee:hover {
+        background-color: #d73d1e;
+        border-color: #d73d1e;
+        color: #ffffff;
+    }
+
+    .btn-lazada {
+        background-color: #0F146D;
+        border-color: #0F146D;
+        color: #ffffff;
+    }
+
+    .btn-lazada:hover {
+        background-color: #0a0e52;
+        border-color: #0a0e52;
+        color: #ffffff;
+    }
+
+    .btn-tiktok {
+        background-color: #010101;
+        border-color: #010101;
+        color: #ffffff;
+    }
+
+    .btn-tiktok:hover {
+        background-color: #252525;
+        border-color: #252525;
+        color: #ffffff;
+    }
+</style>
 
 </html>
